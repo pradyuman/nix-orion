@@ -23,6 +23,13 @@ if [[ -z "$version" ]]; then
   exit 1
 fi
 
+# Kagi's CDN sometimes serves a stale DMG, so never move to an older build.
+source_version="$(jq -r '.darwin.aarch64.version' "$sources_json")"
+if (( version <= source_version )); then
+  echo "Orion $version is not newer than $source_version"
+  exit 0
+fi
+
 zip="$tmpdir/Orion.zip"
 url="https://cdn.kagi.com/updates/$macos_version/$version.zip"
 curl -fsSL -o "$zip" "$url"

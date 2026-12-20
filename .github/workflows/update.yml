@@ -65,6 +65,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          git diff --quiet -- sources.json && exit 0
+
           version="$(plutil -extract darwin.aarch64.version raw -o - sources.json)"
           old_blob="$(git rev-parse HEAD:sources.json)"
           content="$(base64 < sources.json | tr -d '\n')"
