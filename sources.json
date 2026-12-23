@@ -1,9 +1,9 @@
 {
   "darwin": {
     "aarch64": {
-      "version": "154",
-      "url": "https://cdn.kagi.com/updates/26_0/154.zip",
-      "hash": "sha256-yB6BOG6Px8apbJEcWdAaLeaOo2wagPTqbUvnla7MRB8="
+      "version": "155",
+      "url": "https://cdn.kagi.com/updates/26_0/155.zip",
+      "hash": "sha256-Vg0KHABxDQINAHIlGbpYy89mPb9EfU8lAYVAQYGtR1M="
     }
   }
 }
