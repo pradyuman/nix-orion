@@ -1,6 +1,7 @@
 # nix-orion
 
-Nix flake for the [Orion browser](https://orionbrowser.com) by [Kagi](https://help.kagi.com/kagi/company).
+Nix flake for the [Orion browser](https://orionbrowser.com) by
+[Kagi](https://help.kagi.com/kagi/company).
 
 ## Quick start
 
@@ -72,14 +73,14 @@ programs.orion.settings = {
 For more settings, see the
 [settings catalog](modules/home-manager/settings/catalog/default.nix), which
 lists the setting keys and defaults known to nix-orion, and the
-[settings reference](modules/home-manager/settings/README.md), which maps
-those keys to Orion's visible controls.
+[settings reference](modules/home-manager/settings/README.md), which maps those
+keys to Orion's visible controls.
 
 ### Toolbar configuration
 
-Orion stores the active toolbar order in `TB Item Identifiers`. For Standard
-and Vertical tabs, configure it under `ToolbarConfiguration`. For Compact tabs,
-use `ToolbarConfigurationForCompactTabs`. The
+Orion stores the active toolbar order in `TB Item Identifiers`. For Standard and
+Vertical tabs, configure it under `ToolbarConfiguration`. For Compact tabs, use
+`ToolbarConfigurationForCompactTabs`. The
 [toolbar reference](modules/home-manager/settings/README.md#toolbar-customization)
 lists the available item identifiers.
 

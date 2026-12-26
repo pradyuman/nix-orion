@@ -13,8 +13,8 @@ settings catalog.
 - Work from the repository root and preserve unrelated user changes.
 - Use `sources.json` to identify the target build, the files in
   `modules/home-manager/settings/catalog` as the previous catalog, static
-  analysis for candidate keys and initializer behavior, and runtime UI and
-  plist checks for persistence and UI mappings.
+  analysis for candidate keys and initializer behavior, and runtime UI and plist
+  checks for persistence and UI mappings.
 - Survey the build already selected by `sources.json`. Do not run
   `scripts/update.sh` or modify package metadata.
 - Reset only Orion's preference domain for the clean survey baseline. Never
@@ -26,8 +26,7 @@ settings catalog.
 ## 1. Prepare the survey
 
 1. Read every Nix file in `modules/home-manager/settings/catalog` and
-   `modules/home-manager/settings/README.md` as the comparison
-   baselines.
+   `modules/home-manager/settings/README.md` as the comparison baselines.
 
 2. Create a clean temporary working directory. Use it for plist exports,
    extracted binaries, Ghidra projects, screenshots, and other analysis output:
@@ -47,8 +46,8 @@ settings catalog.
    version in `sources.json`.
 
 5. Quit Orion, run `defaults delete com.kagi.kagimacOS`, and launch the
-   package-built app retained above. Confirm that previous setting overrides
-   are absent before changing any controls.
+   package-built app retained above. Confirm that previous setting overrides are
+   absent before changing any controls.
 
 ## 2. Perform static analysis
 
@@ -73,8 +72,8 @@ nix develop .#survey --command ghidra
 
 Evaluate findings conservatively:
 
-- Record an enum value only when the surrounding setting implementation or
-  a controlled runtime diff ties it to the key.
+- Record an enum value only when the surrounding setting implementation or a
+  controlled runtime diff ties it to the key.
 - Record a factory default only when initializer analysis or the clean runtime
   baseline establishes it unambiguously.
 - Treat menu labels, identifiers, and isolated strings as discovery leads, not
@@ -92,8 +91,8 @@ Use the package-built app retained above for runtime checks.
 
 For every Settings tab:
 
-1. Map each visible setting control to its persisted key. Report controls
-   that do not produce durable plist state or whose key cannot be established.
+1. Map each visible setting control to its persisted key. Report controls that
+   do not produce durable plist state or whose key cannot be established.
 
 2. For a control whose persisted key is unknown, export a baseline:
 
@@ -101,9 +100,9 @@ For every Settings tab:
    defaults export com.kagi.kagimacOS /tmp/nix-orion-survey/orion-before.plist
    ```
 
-3. Change exactly one control, export
-   `/tmp/nix-orion-survey/orion-after.plist`, and compare parsed plist output.
-   Account for Orion materializing previously absent keys.
+3. Change exactly one control, export `/tmp/nix-orion-survey/orion-after.plist`,
+   and compare parsed plist output. Account for Orion materializing previously
+   absent keys.
 
 4. Restore the visible value immediately and verify it in both the UI and a
    fresh plist export.
@@ -120,8 +119,8 @@ numeric values, catalog it as an `enum` with those values instead of as an
 `int`.
 
 Use `defaults export com.kagi.kagimacOS - | plutil -p -` for inspection. Do not
-force the plist through JSON because persisted values may contain non-JSON
-plist objects.
+force the plist through JSON because persisted values may contain non-JSON plist
+objects.
 
 ## 4. Survey the toolbar editor
 
@@ -131,17 +130,16 @@ tab style: Standard and Vertical share one set of keys, while Compact uses
 another:
 
 - Standard/Vertical uses `ToolbarConfiguration`. AppKit mirrors the layout in
-  `NSToolbar Configuration BrowserToolbar`, while `overflowMenuItems` stores
-  the overflow order.
+  `NSToolbar Configuration BrowserToolbar`, while `overflowMenuItems` stores the
+  overflow order.
 - Compact uses `ToolbarConfigurationForCompactTabs`. AppKit mirrors the layout
   in `NSToolbar Configuration BrowserCompactTabToolbar`, while
   `overflowMenuItemsForCompactTabs` stores the overflow order.
 
 `TB Item Identifiers` records the toolbar's current item order. Treat
 `TB Default Item Identifiers` as Orion-managed state and exclude it from the
-catalog.
-For each tab style, record the starting item order and restore it after every
-test:
+catalog. For each tab style, record the starting item order and restore it after
+every test:
 
 1. Inventory every visible palette item and its label in each tab style with
    Computer Use accessibility output and screenshots. Add items with either
@@ -175,15 +173,15 @@ test:
 
 ## 5. Update the artifacts
 
-Update the appropriate Nix files in
-`modules/home-manager/settings/catalog` with only supported findings. Keep
-settings in the file matching their Settings tab, toolbar settings and schemas
-in `toolbar.nix`, and settings without a matching tab in `other.nix`:
+Update the appropriate Nix files in `modules/home-manager/settings/catalog` with
+only supported findings. Keep settings in the file matching their Settings tab,
+toolbar settings and schemas in `toolbar.nix`, and settings without a matching
+tab in `other.nix`:
 
 - Keep entries in each tab file in the same top-to-bottom order as Orion's UI.
-  Use each visible group label as a comment above its catalog entries, even
-  when the group contains only one key. Keep `other.nix` in the same order as
-  the reference's Other table.
+  Use each visible group label as a comment above its catalog entries, even when
+  the group contains only one key. Keep `other.nix` in the same order as the
+  reference's Other table.
 
 - Set `type` to `attrs`, `bool`, `color`, `enum`, `float`, `int`, `list`, or
   `string`. Use `color` for a value configured in `#RRGGBB` format. Add

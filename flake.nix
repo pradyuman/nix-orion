@@ -60,13 +60,20 @@
               mdformat = {
                 enable = true;
                 plugins = ps: [
-                  ps.mdformat-frontmatter
                   ps.mdformat-gfm
+                  ps.mdformat-frontmatter
                 ];
-                settings.number = true;
+                settings = {
+                  number = true;
+                  wrap = 80;
+                };
               };
               nixfmt.enable = true;
               shellcheck.enable = true;
+              yamlfmt = {
+                enable = true;
+                settings.formatter.retain_line_breaks_single = true;
+              };
             };
           };
         };

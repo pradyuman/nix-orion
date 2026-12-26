@@ -13,9 +13,9 @@ permissions:
 
 jobs:
   check:
-    name: Check flake
+    name: Nix flake
     runs-on: macos-26
-    timeout-minutes: 3
+    timeout-minutes: 5
 
     steps:
       - name: Check out repository
