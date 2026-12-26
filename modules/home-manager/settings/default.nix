@@ -44,8 +44,6 @@ in
   imports = [ ./options.nix ];
 
   config = lib.mkIf cfg.enable {
-    warnings = import ./warnings.nix { inherit cfg lib; };
-
     home.activation.unsetOrionDefaults =
       lib.mkIf (shouldResetOmittedSettings && defaultKeysToUnset != [ ])
         (

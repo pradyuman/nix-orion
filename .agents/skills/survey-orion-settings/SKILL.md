@@ -196,8 +196,8 @@ tab in `other.nix`:
 - Use `default = null` when the clean baseline establishes that the key has no
   persisted value. This does not make the configured value nullable.
 
-- Use an empty attribute set only for a known durable key whose default or
-  allowed values are not established.
+- If a new setting's type, default, or allowed values remain uncertain, leave it
+  out of the catalog and report it in the survey summary.
 
 - Use `values` only for the accepted members of an `enum`. For a list nested in
   a setting attribute set, map its field name to a `ListField` under `fields`.
