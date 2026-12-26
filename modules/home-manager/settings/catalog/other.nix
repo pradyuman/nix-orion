@@ -43,6 +43,10 @@
     type = "bool";
     default = false;
   };
+  UseWebKitExtensionAPI = {
+    type = "bool";
+    default = false;
+  };
 
   # Keyboard shortcuts
   NSUserKeyEquivalents = {

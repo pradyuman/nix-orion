@@ -27,12 +27,6 @@
     default = true;
   };
 
-  # Window switcher
-  WSSwitchWindowsInPlace = {
-    type = "bool";
-    default = true;
-  };
-
   # Link Preview
   OpenLinkPreview = {
     type = "bool";
@@ -54,7 +48,7 @@
   # Spelling and Grammar
   WebContinuousSpellCheckingEnabled = {
     type = "bool";
-    default = false;
+    default = true;
   };
   WebAutomaticSpellingCorrectionEnabled = {
     type = "bool";

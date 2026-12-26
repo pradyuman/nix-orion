@@ -1,6 +1,9 @@
 # Orion settings reference
 
-This reference covers settings for Orion 1.1.1 (149) on aarch64-darwin.
+This reference covers settings for Orion 1.1.6 (155) on aarch64-darwin.
+
+Static findings come from Orion's binary and interface resources. Runtime
+findings come from the Settings UI and preference exports.
 
 ## General
 
@@ -84,7 +87,8 @@ and Vertical (`"treeStyle"`) share `ToolbarConfiguration`, while Compact
 (`"compact"`) uses `ToolbarConfigurationForCompactTabs`.
 
 Inside the appropriate attribute set, set `TB Item Identifiers` to the ordered
-list of toolbar items. Use `NSToolbarFlexibleSpaceItem` for spacing. To control
+list of toolbar items. Use `NSToolbarSpaceItem` for a fixed gap or
+`NSToolbarFlexibleSpaceItem` for a gap that expands with the window. To control
 how those items appear, set `TB Display Mode` to `1` for Icon and Text or `2`
 for Icon Only. The Use Mini Toolbar option is configured separately with
 `CurrentToolbarSize`.
@@ -111,6 +115,7 @@ to whether the toolbar editor allows more than one instance of an item.
 | Tab Groups                 | `windowSwitcher`                                  | Standard and Compact | No       |                                                              |
 | Back/Forward               | `navigationGroup`                                 | Standard and Compact | No       |                                                              |
 | Flexible Space             | `NSToolbarFlexibleSpaceItem`                      | Standard and Compact | Yes      |                                                              |
+| Space                      | `NSToolbarSpaceItem`                              | Optional             | Yes      | Fixed width.                                                 |
 | Privacy                    | `privacyButton`                                   | Standard             | No       |                                                              |
 | Page Tweaks                | `elementPicker`                                   | Standard             | No       |                                                              |
 | Website Settings           | `websiteSettingsButton`                           | Standard             | No       |                                                              |
@@ -147,11 +152,10 @@ to whether the toolbar editor allows more than one instance of an item.
 | Show Unicode Domains                                            | `DisplayIDNDomains`                     | `false` | Static           |
 | Open bookmarks in new tabs                                      | `OpenBookmarksInNewTabs`                | `false` | Static           |
 | Use Option-Command-1 through Option-Command-9 to open favorites | `FavoritesShortcutEnabled`              | `true`  | Static           |
-| Switch Tab Groups in place                                      | `WSSwitchWindowsInPlace`                | `true`  | Static           |
 | Open links from other apps in Preview                           | `OpenLinkPreview`                       | `true`  | Static + Runtime |
 | Show standard window buttons in Focus Mode                      | `ShowFocusModeIndicator`                | `true`  | Static + Runtime |
 | Confirm closing tabs with Picture in Picture                    | `confirmClosingTabsWhenInPiP`           | `true`  | Static           |
-| Check spelling while typing                                     | `WebContinuousSpellCheckingEnabled`     | `false` | Static + Runtime |
+| Check spelling while typing                                     | `WebContinuousSpellCheckingEnabled`     | `true`  | Static + Runtime |
 | Correct spelling automatically                                  | `WebAutomaticSpellingCorrectionEnabled` | `false` | Static + Runtime |
 | Minimum font size                                               | `UseMinimumFontSize`                    | `false` | Static           |
 | Minimum font size value                                         | `MinimumFontSize`                       | `9`     | Runtime          |
@@ -225,6 +229,7 @@ These settings don't map to a visible control in the surveyed Settings tabs.
 | `CookieNonPersist`               | `false` | Static  |
 | `UseTouchIDForAutoFill`          | `true`  | Static  |
 | `WebExtAutomaticUpdates`         | `false` | Static  |
+| `UseWebKitExtensionAPI`          | `false` | Static  |
 | `NSUserKeyEquivalents`           | Unset   | Runtime |
 
 ## Surveying settings

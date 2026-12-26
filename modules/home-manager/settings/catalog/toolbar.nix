@@ -6,6 +6,7 @@ let
       "windowSwitcher"
       "navigationGroup"
       "NSToolbarFlexibleSpaceItem"
+      "NSToolbarSpaceItem"
       "privacyButton"
       "elementPicker"
       "websiteSettingsButton"
